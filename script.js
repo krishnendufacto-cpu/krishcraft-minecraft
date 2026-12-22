@@ -47,6 +47,9 @@
 
   var state = { query: '', version: '', category: '', format: '' };
 
+  // Agar phone par "reduced motion" on hai to video ki jagah sirf photo dikhayein
+  var REDUCE_MOTION = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
   /* ---------- small helpers ---------- */
 
   // "1.21.80" -> [1, 21, 80]
@@ -168,15 +171,35 @@
   function buildCard(m) {
     var article = make('article', 'card');
 
-    // Photo
+    // Photo (ya chhota loop video, agar mods-data.js mein "video" likha ho)
     var thumb = make('div', 'thumb');
-    var img = document.createElement('img');
-    img.src = m.icon || '';
-    img.alt = m.imageAlt || '';
-    img.loading = 'lazy';
-    img.decoding = 'async';
-    if (m.imagePosition) img.style.objectPosition = m.imagePosition;
-    thumb.appendChild(img);
+    var media;
+    if (m.video && !REDUCE_MOTION) {
+      media = document.createElement('video');
+      media.muted = true;
+      media.loop = true;
+      media.autoplay = true;
+      media.playsInline = true;
+      media.setAttribute('muted', '');
+      media.setAttribute('playsinline', '');
+      media.setAttribute('role', 'img');
+      media.setAttribute('aria-label', m.imageAlt || m.name || '');
+      if (m.icon) media.poster = m.icon;
+      var source = document.createElement('source');
+      source.src = m.video;
+      source.type = 'video/mp4';
+      media.appendChild(source);
+    } else {
+      media = document.createElement('img');
+      media.src = m.icon || '';
+      media.alt = m.imageAlt || '';
+      media.loading = 'lazy';
+      media.decoding = 'async';
+    }
+    if (m.imagePosition) media.style.objectPosition = m.imagePosition;
+    // Chhota square logo ka poora frame dikhe (kata na jaye)
+    if (m.video) thumb.classList.add('thumb-fit');
+    thumb.appendChild(media);
     if (m.format) thumb.appendChild(make('span', 'badge', m.format));
     article.appendChild(thumb);
 
@@ -187,9 +210,7 @@
 
     var meta = make('dl', 'meta');
     addRow(meta, 'Creator', m.creator || '—');
-    var minText = 'Minecraft ' + (m.minEngine || '—');
-    if (m.engineNote) minText += ' (' + m.engineNote + ')';
-    addRow(meta, 'Min. version', minText);
+    addRow(meta, 'Version', 'Minecraft ' + (m.minEngine || '—'));
     addRow(meta, 'Pack version', m.packVersion || '—');
     addRow(meta, 'Size', m.size || '—');
     addRow(meta, 'File date', formatDate(m.date));

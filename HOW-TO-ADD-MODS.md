@@ -37,9 +37,10 @@ Kaam ki values ka matlab:
 | --- | --- |
 | name | Card par dikhne wala naam |
 | type | "Add-on", "Behavior Pack" ya "Resource Pack" |
-| minEngine | Pack ke manifest.json mein `min_engine_version` (jaise 1.21.0) |
+| minEngine | Minecraft version jo card par dikhta hai aur version filter mein chalta hai. Abhi sab files par `26.62` hai (malik ke kehne par) |
 | packVersion | Pack ka version (manifest.json mein `version`) |
 | icon | `images/photo-naam.jpg` |
+| video | (optional) chhota loop video, jaise `images/naam.mp4`. Muted aur loop chalta hai. Nahi chahiye to `""` (khali) rakhein |
 | creator | Creator ka naam, sirf agar manifest.json mein ho. Nahi to `"—"` |
 | file | `mods/file-naam.mcaddon` |
 | size | Jaise `"3.0 MB"` |
@@ -48,6 +49,8 @@ Kaam ki values ka matlab:
 | format | `".mcaddon"` ya `".mcpack"` |
 
 **Zaroori:** creator aur description wahi likhein jo pack ki manifest.json file mein likha hai. Kuch bhi andaaza se na likhein.
+
+**Shaders:** category `Shaders` chunein, format `.mcpack`. Type wahi rakhein jo manifest.json mein ho (shader packs ke manifest mein `resources` hota hai, isliye type `Resource Pack`). Video wala card ho to `video` mein `.mp4` ka path likhein aur `icon` mein uska poster photo.
 
 ## Step 5: Save aur Commit karein
 

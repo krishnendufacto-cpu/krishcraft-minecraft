@@ -405,10 +405,18 @@ a {
   overflow: hidden;
 }
 
-.thumb img {
+.thumb img,
+.thumb video {
   width: 100%;
   height: 100%;
+  display: block;
   object-fit: cover;
+}
+
+/* Chhota square logo (video wale card): poora frame dikhe, kata na jaye */
+.thumb-fit img,
+.thumb-fit video {
+  object-fit: contain;
 }
 
 .badge {

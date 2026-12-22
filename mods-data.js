@@ -11,13 +11,16 @@
    - name         : card par bada naam
    - type         : "Add-on", "Behavior Pack", "Resource Pack" (kya hai)
    - edition      : hamesha "Bedrock" (ye site sirf Bedrock ke liye hai)
-   - minEngine    : Minecraft ka kam se kam version (manifest.json ke min_engine_version se).
-                    Version filter isi se chalta hai.
-   - engineNote   : extra version ka note, jaise "Kuch parts ke liye 1.21.120 chahiye". Nahi to "" (khali)
+   - minEngine    : Minecraft version jo card par dikhta hai. Version filter isi se chalta hai.
+                    Abhi sab files par "26.62" hai (malik ke kehne par).
+   - engineNote   : ab card par nahi dikhta. Khali ("") rakhein.
    - packVersion  : pack ka apna version (manifest.json ke version se, jaise "1.8.0")
-   - icon         : card ki photo, images/ folder ka path
+   - icon         : card ki photo, images/ folder ka path (video wale card par ye poster frame bhi hai)
    - imageAlt     : photo ka chhota vivran (screen reader ke liye)
    - imagePosition: photo kis hisse par focus kare ("center" ya "center top")
+   - video        : (optional) chhota loop video, images/ folder mein, jaise "images/naam.mp4".
+                    Muted aur loop chalta hai. Jinke phone par "reduced motion" on ho, unhe sirf photo dikhti hai.
+                    Nahi chahiye to khali "" rakhein.
    - description  : chhota vivran. Manifest.json mein jo likha ho, usi ke hisaab se likhein.
    - creator      : creator ka naam, sirf manifest.json mein ho to. Nahi pata to "—" (dash)
    - file         : download file ka path, mods/ folder se (site ki apni file)
@@ -40,8 +43,8 @@ const mods = [
     name: "Villages Plus for Minecraft Bedrock",
     type: "Add-on",
     edition: "Bedrock",
-    minEngine: "1.21.0",
-    engineNote: "Kuch extra parts ke liye 1.21.120 aur 1.26.60 chahiye",
+    minEngine: "26.62",
+    engineNote: "",
     packVersion: "1.0.2",
     icon: "images/villages-plus.jpg",
     imageAlt: "Villages Plus ka card image: gulabi sunset mein Minecraft village, Add-On label ke saath",
@@ -61,7 +64,7 @@ const mods = [
     name: "Create mod for Minecraft bedrock",
     type: "Add-on",
     edition: "Bedrock",
-    minEngine: "1.26.0",
+    minEngine: "26.62",
     engineNote: "",
     packVersion: "1.8.0",
     icon: "images/createplus.jpg",
@@ -82,7 +85,7 @@ const mods = [
     name: "Auto Enchantment for Minecraft Bedrock",
     type: "Behavior Pack",
     edition: "Bedrock",
-    minEngine: "1.21.80",
+    minEngine: "26.62",
     engineNote: "",
     packVersion: "1.1.0",
     icon: "images/auto-enchantment.jpg",
@@ -103,7 +106,7 @@ const mods = [
     name: "Senpai Spider PvP Texture Pack for Minecraft Bedrock",
     type: "Resource Pack",
     edition: "Bedrock",
-    minEngine: "1.20.0",
+    minEngine: "26.62",
     engineNote: "",
     packVersion: "1.0.0",
     icon: "images/senpai-spider.jpg",
@@ -117,6 +120,48 @@ const mods = [
     source: "",
     date: "2026-10-23",
     category: "Resource Packs",
+    format: ".mcpack"
+  },
+
+  {
+    name: "Real Graphics V1 Shader for Minecraft Bedrock",
+    type: "Resource Pack",
+    edition: "Bedrock",
+    minEngine: "26.62",
+    engineNote: "",
+    packVersion: "1.0.0",
+    icon: "images/real-graphics-image.jpg",
+    imageAlt: "Real Graphics V1 ka banner: Minecraft ka jungle scene, dhundli roshni aur bada Real Graphics V1 likha hua",
+    imagePosition: "center",
+    description: "Real Graphics v1 shader pack. Isme fog settings, particles aur block textures ke changes hain.",
+    creator: "XYZDeveloper",
+    file: "mods/real-graphics-v1.mcpack",
+    size: "6.8 MB",
+    externalUrl: "",
+    source: "",
+    date: "2026-12-22",
+    category: "Shaders",
+    format: ".mcpack"
+  },
+
+  {
+    name: "SFRD Shader for Minecraft Bedrock",
+    type: "Resource Pack",
+    edition: "Bedrock",
+    minEngine: "26.62",
+    engineNote: "",
+    packVersion: "1.2.0",
+    icon: "images/sfrd-image.jpg",
+    imageAlt: "SFRD Shader ka comparison: Minecraft Bedrock Edition ka subah jaisa aur raat jaisa sky, SFRD aur Shader likha hua",
+    imagePosition: "center",
+    description: "SFRD Shader v1.2 shader pack. Manifest mein likha hai: 'Shader For Render Dragon Support'. Isme fog settings aur block textures ke changes hain.",
+    creator: "GuaNbWoi",
+    file: "mods/sfrd-shader.mcpack",
+    size: "6.2 MB",
+    externalUrl: "",
+    source: "",
+    date: "2026-12-22",
+    category: "Shaders",
     format: ".mcpack"
   }
 
@@ -135,6 +180,7 @@ const mods = [
     icon: "images/naam.jpg",             // photo images/ folder mein
     imageAlt: "Photo ka chhota vivran",
     imagePosition: "center",             // ya "center top"
+    video: "",                           // optional: chhota loop video (images/ mein), nahi to ""
     description: "Mod kya karta hai, simple shabdon mein.",
     creator: "—",                        // manifest.json mein naam ho to wahi, nahi to "—"
     file: "mods/naam.mcaddon",           // file mods/ folder mein

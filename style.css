@@ -161,17 +161,16 @@ a {
 .hero-img {
   width: 100%;
   height: auto;
-  /* Mobile par logo bada dikhe: thoda crop karke 16:10 box mein */
-  aspect-ratio: 16 / 10;
+  /* Poori banner dikhe (logo ke neeche wali line bhi): 16:9, bina crop ke */
+  aspect-ratio: 16 / 9;
   object-fit: cover;
-  object-position: center 40%;
+  object-position: center 35%;
 }
 
-/* Bade screen par banner ko zyada upar-neeche nahi jaane dena */
+/* Bade screen par bhi poora banner dikhe (logo ka neeche wala text na kate) */
 @media (min-width: 900px) {
   .hero-img {
-    aspect-ratio: 16 / 8;
-    max-height: 78vh;
+    aspect-ratio: 16 / 9;
   }
 }
 
@@ -181,7 +180,7 @@ a {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 36%;
+  height: 12%;
   background: linear-gradient(to bottom, rgba(3, 5, 11, 0), var(--bg));
   pointer-events: none;
 }

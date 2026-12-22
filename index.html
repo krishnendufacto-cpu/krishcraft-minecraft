@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KrishCraft.minecraft | Minecraft Bedrock add-ons aur packs</title>
+  <meta name="description" content="KrishCraft.minecraft par Minecraft Bedrock Edition ke liye add-ons, behavior packs aur texture packs download karein.">
+  <meta name="theme-color" content="#05080f">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2305080f'/%3E%3Crect x='10' y='10' width='44' height='44' rx='4' fill='%233fd65a'/%3E%3Cpath d='M22 20h8v8h8v8h-8v8h-8z' fill='%2305080f'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#mods">Seedha files par jaayein</a>
+
+  <header class="topbar">
+    <a class="brand" href="#top">&#x26CF; KrishCraft.minecraft</a>
+    <nav class="nav" aria-label="Main menu">
+      <ul class="nav-list">
+        <li><a href="#top" data-go="home" aria-current="page">Home</a></li>
+        <li><a href="#mods" data-go="Add-ons">Add-ons</a></li>
+        <li><a href="#mods" data-go="Behavior Packs">Behavior Packs</a></li>
+        <li><a href="#mods" data-go="Resource Packs">Resource Packs</a></li>
+        <li><a href="#mods" data-go="Shaders">Shaders</a></li>
+        <li><a href="#mods" data-go="Maps">Maps</a></li>
+        <li><a href="#mods" data-go="latest">Latest Updates</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <h1 class="sr-only">KrishCraft.minecraft: Minecraft Bedrock ke add-ons aur packs</h1>
+
+    <section class="hero" aria-label="KrishCraft banner">
+      <img class="hero-img" src="background.png" width="1280" height="720" fetchpriority="high"
+           alt="KrishCraft.minecraft banner: green aur kaali Minecraft raat, castle, player aur glowing lanterns">
+    </section>
+
+    <section class="intro" aria-labelledby="intro-title">
+      <h2 id="intro-title" class="tagline">Minecraft Bedrock ke add-ons aur packs, ek hi jagah</h2>
+      <p class="tagline-sub">Download button dabayein, file seedha aa jaayegi.</p>
+
+      <form class="searchbar" role="search" onsubmit="return false">
+        <label for="search" class="sr-only">Files search karein</label>
+        <input id="search" name="search" type="search" autocomplete="off" spellcheck="false"
+               placeholder="Naam, creator ya category likhein...">
+      </form>
+    </section>
+
+    <section id="mods" class="mods" aria-labelledby="mods-title">
+      <div class="section-head">
+        <h2 id="mods-title" class="section-title">Bedrock files</h2>
+        <p id="count" class="count" aria-live="polite"></p>
+      </div>
+
+      <form class="filters" onsubmit="return false" aria-label="Filters">
+        <div class="field">
+          <label for="f-version">Mera Minecraft version</label>
+          <select id="f-version"></select>
+        </div>
+        <div class="field">
+          <label for="f-category">Category</label>
+          <select id="f-category"></select>
+        </div>
+        <div class="field">
+          <label for="f-format">File type</label>
+          <select id="f-format">
+            <option value="">Sab types</option>
+            <option value=".mcaddon">.mcaddon</option>
+            <option value=".mcpack">.mcpack</option>
+          </select>
+        </div>
+        <div class="field field-reset">
+          <button type="button" id="reset" class="btn btn-ghost">Filter saaf karein</button>
+        </div>
+      </form>
+      <p class="hint">Apna Minecraft version chunein. Sirf wahi files dikhengi jo us version par chal sakti hain.</p>
+
+      <div id="grid" class="grid"></div>
+
+      <div id="empty" class="empty" hidden>
+        <h3 id="empty-title" class="empty-title"></h3>
+        <p id="empty-text" class="empty-text"></p>
+      </div>
+    </section>
+
+    <section id="install" class="install" aria-labelledby="install-title">
+      <h2 id="install-title" class="section-title">Bedrock mein install kaise karein</h2>
+      <ol class="steps">
+        <li>Card par <strong>Download</strong> button dabayein. File phone mein aa jaayegi.</li>
+        <li>Downloaded file (.mcaddon ya .mcpack) ko tap karein. Minecraft Bedrock khud import kar lega.</li>
+        <li>World banate ya edit karte waqt <strong>Behavior Packs</strong> ya <strong>Resource Packs</strong> mein jaakar pack ko activate karein.</li>
+      </ol>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p><strong>Note:</strong> Ye files is site ke owner ne khud di hain. Kisi aur site ki file yahan dikhegi to sirf uske original page ka link hoga.</p>
+    <p class="footer-tip"><strong>Tip:</strong> Downloaded file (.mcaddon ya .mcpack) ko phone mein tap karein. Minecraft Bedrock use khud import kar lega.</p>
+    <p class="footer-small">KrishCraft.minecraft &middot; Minecraft Bedrock Edition ke liye</p>
+  </footer>
+
+  <script src="mods-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

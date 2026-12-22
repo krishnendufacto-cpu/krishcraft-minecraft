@@ -1,0 +1,9 @@
+KRISHCRAFT SITE - SHURU KAISE KAREIN
+
+1. GitHub par ek naya repository banayein (naam kuch bhi, jaise krishcraft-site).
+2. Is folder ki SAARI files aur folders us repository mein upload karein.
+3. Repository mein Settings > Pages par jaayein.
+4. "Deploy from a branch" chunein, branch "main" aur folder "/ (root)" chunein, phir Save dabayein.
+5. 1-2 minute ruk kar, Pages wala link khol kar site dekhein.
+
+Naya mod kaise jodein: HOW-TO-ADD-MODS.md file padhein.

@@ -10,7 +10,7 @@ No build step, no backend, no database. Works from `index.html` directly too.
 - `script.js` - draws cards from the list, runs search, filters, nav and empty states
 - `mods-data.js` - the list of files. Edit this to add, change or remove items. Loaded with a normal `<script>` tag, so it also works when the file is opened locally.
 - `mods/` - the actual `.mcaddon` / `.mcpack` files (byte-identical to the originals)
-- `images/` - card photos
+- `images/` - card photos (and, for a video card, a short loop video `.mp4` plus its poster frame)
 - `background.png` - hero banner (the logo is already in the image)
 - `HOW-TO-ADD-MODS.md` - beginner guide (Hinglish)
 - `START-HERE.txt` - three-line publish guide
@@ -42,8 +42,9 @@ Some limits to know:
 
 ## Honesty notes
 
-- Every card's creator, version and description comes from the pack's own `manifest.json`. If a pack does not name a creator, the card shows a dash.
-- The "date" on each card is the newest file date inside the pack zip.
+- Every card's creator and description come from the pack's own `manifest.json` (or the pack's own text). If a pack does not name a creator, the card shows a dash.
+- The Minecraft version label on every card is set to 26.62 by the site owner's instruction. It is not the pack's `min_engine_version` from its manifest, which can be lower.
+- The "date" on each card is the newest file date inside the pack zip. The shaders added on 2026-12-22 use the date they were added to the site.
 - Files are provided by the site owner. The footer says this.
 
 ## Testing

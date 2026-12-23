@@ -231,11 +231,13 @@
       actions.appendChild(dl);
     } else if (m.externalUrl) {
       // Kisi aur site ki file: original page par bhejo
-      var ext = make('a', 'btn btn-link', externalLabel(m.externalUrl));
+      // mods-data.js mein "buttonLabel" ho to wahi label, nahi to host ke hisaab se
+      var extText = m.buttonLabel || externalLabel(m.externalUrl);
+      var ext = make('a', 'btn btn-link', extText);
       ext.href = m.externalUrl;
       ext.target = '_blank';
       ext.rel = 'noopener noreferrer';
-      ext.setAttribute('aria-label', externalLabel(m.externalUrl) + ': ' + title);
+      ext.setAttribute('aria-label', extText + ': ' + title);
       actions.appendChild(ext);
     } else {
       var soon = make('span', 'btn btn-ghost', 'Jaldi aayega');

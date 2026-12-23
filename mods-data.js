@@ -28,6 +28,7 @@
    - externalUrl  : agar file kisi aur site par hai (Modrinth / CurseForge) to uska link.
                     Nahi to "" (khali). Agar "file" bhari hai to ye use nahi hota.
                     Button par likha aayega "Download on Modrinth" (ya CurseForge wala label).
+   - buttonLabel  : (optional) externalUrl wale button ka label. Nahi chahiye to khali "" ya ye line hi na rakhein.
    - source       : original page ka link, agar hai. Nahi to "" (khali)
    - date         : file ki date, YYYY-MM-DD format mein (pack ke andar ki sabse nayi file ki date).
                     Sabse nayi date wala pehle dikhta hai.
@@ -162,6 +163,28 @@ const mods = [
     source: "",
     date: "2026-12-22",
     category: "Shaders",
+    format: ".mcpack"
+  },
+
+  {
+    name: "Actions & Stuff Texture Pack for Minecraft Bedrock",
+    type: "Resource Pack",
+    edition: "Bedrock",
+    minEngine: "26.62",
+    engineNote: "",
+    packVersion: "1.1.24",
+    icon: "images/actions-and-stuff.jpg",
+    imageAlt: "Actions & Stuff ka banner: bada peela 'ACTIONS & STUFF' likha hai, neeche cat aur murgi, dono taraf Minecraft characters",
+    imagePosition: "center",
+    description: "Oreville Studios ka Bedrock pack. Players aur mobs ke liye naye animations aur 3D item models isme hain. Ye paid pack hai, Marketplace pe milega.",
+    creator: "Oreville Studios Ltd",
+    file: "",
+    size: "21 MB",
+    externalUrl: "https://www.minecraft.net/en-us/marketplace/pdp/oreville-studios/actions--stuff-1.13/61c7a786-d7ad-49e0-a710-817121cd9795",
+    buttonLabel: "Download",
+    source: "",
+    date: "2025-12-24",
+    category: "Resource Packs",
     format: ".mcpack"
   }
 
